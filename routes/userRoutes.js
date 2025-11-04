@@ -1,8 +1,31 @@
+// routes/userRoutes.js
 const express = require("express");
 const router = express.Router();
-const { getUserProfile } = require("../controllers/userController");
+const {
+//   createUser,
+  getAllUsers,
+  getUserById,
+  updateUser,
+  deleteUser,
+  getUserProfile,
+} = require("../controllers/userController");
 
-// Protected route (later with auth middleware)
-router.get("/profile", getUserProfile);
+// CREATE user
+// router.post("/", createUser);
+
+// READ all users
+router.get("/", getAllUsers);
+
+// READ single user
+router.get("/:id", getUserById);
+
+// UPDATE user
+router.put("/:id", updateUser);
+
+// DELETE user
+router.delete("/:id", deleteUser);
+
+// Simple profile test route
+router.get("/profile/test", getUserProfile);
 
 module.exports = router;
