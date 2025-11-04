@@ -1,15 +1,5 @@
 const Internship = require("../models/internship");
 
-// Get all internships (public)
-exports.getAllInternships = async (req, res) => {
-  try {
-    const internships = await Internship.find().populate("postedBy", "name email");
-    res.json(internships);
-  } catch (err) {
-    res.status(500).json({ message: "Error fetching internships", error: err.message });
-  }
-};
-
 // Create internship (admin only)
 exports.createInternship = async (req, res) => {
   try {
@@ -31,18 +21,55 @@ exports.createInternship = async (req, res) => {
   }
 };
 
+// Get all internships (public)
+exports.getAllInternships = async (req, res) => {
+  try {
+    const internships = await Internship.find().populate("postedBy", "name email");
+    res.json(internships);
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching internships", error: err.message });
+  }
+};
+
+
+// Get single internship by ID
+exports.getInternshipById = async (req, res) => {
+  try {
+    const internship = await Internship.findById(req.params.id).populate("postedBy", "name email");
+    if (!internship) {
+      return res.status(404).json({ message: "Internship not found" });
+    }
+    res.json(internship);
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching internship", error: err.message });
+  }
+};
+
 // Update internship (admin only)
 exports.updateInternship = async (req, res) => {
   try {
-    const internship = await Internship.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
+    const internship = await Internship.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true } // new:true returns updated doc, runValidators checks schema
+    );
+
+    if (!internship) {
+      return res.status(404).json({ message: "Internship not found" });
+    }
+
+    res.status(200).json({
+      message: "Internship updated successfully",
+      updatedInternship: internship,
     });
-    if (!internship) return res.status(404).json({ message: "Internship not found" });
-    res.json(internship);
   } catch (err) {
-    res.status(500).json({ message: "Error updating internship", error: err.message });
+    res.status(500).json({
+      message: "Error updating internship",
+      error: err.message,
+    });
   }
 };
+
 
 // Delete internship (admin only)
 exports.deleteInternship = async (req, res) => {
