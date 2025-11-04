@@ -1,26 +1,39 @@
 const express = require("express");
 const router = express.Router();
-const { registerUser, loginUser } = require("../controllers/authController");
+const { body } = require("express-validator");
+const authController = require("../controllers/authController");
+const rateLimit = require("express-rate-limit");
 
-// Public routes
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-
-router.get("/login", (req, res) => {
-  res.send("Auth login route is reachable!");
+// simple rate limiter for login to mitigate brute force
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // limit each IP to 10 requests per windowMs
+  message: { message: "Too many login attempts. Please try again later." },
 });
 
+// Validation rules
+const registerValidation = [
+  body("name").trim().notEmpty().withMessage("Name is required"),
+  body("email").isEmail().withMessage("Valid email required"),
+  body("password")
+    .isLength({ min: 6 })
+    .withMessage("Password must be at least 6 characters"),
+  body("role")
+    .optional()
+    .isIn(["student", "admin"])
+    .withMessage("Invalid role"),
+];
 
-// // In authRoutes.js (for quick test)
-// const User = require("../models/user");
-// router.get("/test-db", async (req, res) => {
-//   const testUser = await User.create({
-//     name: "Test User",
-//     email: "test@example.com",
-//     password: "123456",
-//   });
-//   res.json(testUser);
-// });
+const loginValidation = [
+  body("email").isEmail().withMessage("Valid email required"),
+  body("password").exists().withMessage("Password is required"),
+];
 
+// Routes
+router.post("/register", registerValidation, authController.registerUser);
+router.post("/login", loginLimiter, loginValidation, authController.loginUser);
+
+// simple health endpoint
+router.get("/ping", (req, res) => res.json({ ok: true, route: "auth" }));
 
 module.exports = router;
