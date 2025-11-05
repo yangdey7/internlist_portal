@@ -7,13 +7,17 @@ const xss = require("xss-clean");
 const morgan = require("morgan");
 const enforce = require("express-sslify");
 const winston = require("winston");
+const logger = require("./logger")
 
 // Load environment variables
 dotenv.config();
 
 // DB connection
 const connectDB = require("./config/db");
-connectDB(); // Connect to MongoDB
+connectDB()
+  .then(() => logger.info("✅ Connected to MongoDB"))
+  .catch((err) => logger.error(`MongoDB connection failed: ${err.message}`));
+
 
 // Initialize express app
 const app = express();
@@ -35,30 +39,17 @@ app.use(xss());
 // Logs HTTP requests (GET, POST, etc.) — for debugging
 app.use(morgan("dev"));
 
+// ✅ Morgan integrated with Winston
+app.use(
+  morgan(":method :url :status :res[content-length] - :response-time ms", {
+    stream: { write: (msg) => logger.info(msg.trim()) },
+  })
+);
+
 // Enforces HTTPS only in production (prevents insecure HTTP traffic)
 if (process.env.NODE_ENV === "production") {
   app.use(enforce.HTTPS({ trustProtoHeader: true }));
 }
-
-
-// 🔹 6. Logger Setup (Winston)
-// =============================
-const { createLogger, format, transports } = winston;
-const logger = createLogger({
-  level: "info",
-  format: format.combine(
-    format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
-    format.printf(({ timestamp, level, message }) => `${timestamp} [${level.toUpperCase()}]: ${message}`)
-  ),
-  transports: [
-    new transports.File({ filename: "logs/error.log", level: "error" }),
-    new transports.File({ filename: "logs/combined.log" }),
-  ],
-});
-if (process.env.NODE_ENV !== "production") {
-  logger.add(new transports.Console({ format: format.simple() }));
-}
-
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
@@ -75,12 +66,12 @@ app.get("/", (req, res) => {
 
 // Global Error Handling
 app.use((err, req, res, next) => {
-  logger.error(err.message); // Log all server errors
+  logger.error(`Unhandled Error: ${err.message}`);
   res.status(500).json({ message: "Internal Server Error" });
 });
 
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  logger.info(`Server running on http://localhost:${PORT}`);
 });
