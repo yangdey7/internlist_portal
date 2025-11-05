@@ -26,6 +26,10 @@ const internshipSchema = new mongoose.Schema(
       type: String,
       default: "Unpaid",
     },
+    qualification: {
+      type: String,
+      required: [true, "Please specify required qualification"],
+    },
     postedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
