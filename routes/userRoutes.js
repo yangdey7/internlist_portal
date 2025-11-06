@@ -2,7 +2,6 @@
 const express = require("express");
 const router = express.Router();
 const {
-//   createUser,
   getAllUsers,
   getUserById,
   updateUser,
@@ -10,22 +9,23 @@ const {
   getUserProfile,
 } = require("../controllers/userController");
 
-// CREATE user
-// router.post("/", createUser);
+const { protect, authorize } = require("../middleware/authMiddleware");
 
-// READ all users
-router.get("/", getAllUsers);
+// Simple profile test route for logged-in users
+router.get("/profile/test", protect, getUserProfile);
 
-// READ single user
-router.get("/:id", getUserById);
+// router.post("/logout", authController.logoutUser);
 
-// UPDATE user
-router.put("/:id", updateUser);
+// Only admins can see all users
+router.get("/", protect, authorize("admin"), getAllUsers);
 
-// DELETE user
-router.delete("/:id", deleteUser);
+// Only admin or the same logged-in user can view a profile
+router.get("/:id", protect, getUserById);
 
-// Simple profile test route
-router.get("/profile/test", getUserProfile);
+// Allow users to update their own info or admins to update anyone
+router.put("/:id", protect, updateUser);
+
+// Only admin can delete users
+router.delete("/:id", protect, authorize("admin"), deleteUser);
 
 module.exports = router;

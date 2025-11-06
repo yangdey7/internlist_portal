@@ -4,10 +4,14 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const helmet = require("helmet");
 const xss = require("xss-clean");
+const mongoSanitize = require("express-mongo-sanitize");
 const morgan = require("morgan");
 const enforce = require("express-sslify");
 const winston = require("winston");
 const logger = require("./logger")
+
+const cookieParser = require("cookie-parser");
+
 
 // Load environment variables
 dotenv.config();
@@ -35,6 +39,11 @@ app.use(helmet());
 
 // Sanitizes user input from malicious HTML/JS (XSS prevention)
 app.use(xss());
+
+// Prevent MongoDB operator injection (like $gt, $ne in query)
+app.use(mongoSanitize());
+
+app.use(cookieParser());
 
 // Logs HTTP requests (GET, POST, etc.) — for debugging
 app.use(morgan("dev"));

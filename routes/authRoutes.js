@@ -38,6 +38,7 @@ const loginValidation = [
 // Routes
 router.post("/register", registerValidation, authController.registerUser);
 router.post("/login", loginLimiter, loginValidation, authController.loginUser);
+router.post("/logout", authController.logoutUser);
 
 // simple health endpoint
 router.get("/ping", (req, res) => res.json({ ok: true, route: "auth" }));
