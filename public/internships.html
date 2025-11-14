@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Posts</title>
+
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/internships.css">  
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="userManagement.html">Manage Users</a></li>
+      <li><a href="manageCompanies.html">Manage Companies</a></li>
+      <li class="active"><a href="internships.html">Internship Posts</a></li>
+      <li><a href="#">Applications</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#" class="logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- NAVBAR -->
+    <header>
+      <h2>Internship Posts</h2>
+
+      <div class="admin-info">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="admin">
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="content-area">
+
+      <!-- HEADER -->
+      <div class="content-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3>Manage Internship Posts</h3>
+        <button id="openAddModal" class="btn-primary">+ Add Internship</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Sl No.</th>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Payment</th>
+              <th>Duration</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="internshipTableBody">
+            <!-- JS will fill data -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="internshipModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Internship</h2>
+
+      <form id="internshipForm">
+        <input type="hidden" id="internshipId">
+
+        <label>Job Title</label>
+        <input type="text" id="title" required>
+
+        <label>Company</label>
+        <input type="text" id="company" required>
+
+        <label>Location</label>
+        <input type="text" id="location" required>
+
+        <label>Stipend</label>
+        <input type="text" id="stipend">
+
+        <label>Duration</label>
+        <input type="text" id="duration" required>
+
+        <label>Description</label>
+        <textarea id="description" required></textarea>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="closeModal" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/internships.js"></script>
+
+</body>
+</html>

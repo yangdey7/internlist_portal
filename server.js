@@ -73,6 +73,12 @@ app.get("/", (req, res) => {
   res.send("Welcome to InternListPortal API");
 });
 
+app.get("/dashboard", (req, res) => {
+  res.sendFile(__dirname + "/public/dashboard.html");
+});
+
+
+
 // Global Error Handling
 app.use((err, req, res, next) => {
   logger.error(`Unhandled Error: ${err.message}`);

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - Admin Panel</title>
+
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/user.css">  <!-- additional table + modal CSS -->
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li class="active"><a href="userManagement.html">Manage Users</a></li>
+      <li><a href="manageCompanies.html">Manage Companies</a></li>
+      <li><a href="internships.html">Internship Posts</a></li>
+      <li><a href="#">Applications</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#" class="logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- NAVBAR -->
+    <header>
+      <h2>User Management</h2>
+
+      <div class="admin-info">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="admin">
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="content-area">
+
+      <div class="content-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3>Manage Users</h3>
+        <button id="openAddModal" class="btn-primary">+ Add Student</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Sl No.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentTableBody">
+            <!-- Filled dynamically by JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="studentModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Student</h2>
+
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Department</label>
+        <input type="text" id="department" required>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="closeModal" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/userManagement.js"></script>
+
+</body>
+</html>

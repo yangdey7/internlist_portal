@@ -1,33 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="./css/dashboard.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Internship Portal</title>
+  <link rel="stylesheet" href="/css/admin.css">
+
 </head>
 <body>
-  <header>
-    <h1>Admin Dashboard</h1>
-    <button id="logoutBtn">Logout</button>
-  </header>
 
-  <main>
-    <h2>Welcome, <span id="userName"></span></h2>
+  <div class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li class="active"><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="userManagement.html">Manage Students</a></li>
+      <li><a href="manageCompanies.html">Manage Companies</a></li>
+      <li><a href="internships.html">Internship Posts</a></li>
+      <li><a href="#">Applications</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#" class="logout">Logout</a></li>
+    </ul>
+  </div>
 
-    <section>
-      <h3>All Users</h3>
-      <table id="userTable">
+  <div class="main-content">
+
+    <header>
+      <h2>Dashboard Overview</h2>
+      <div class="admin-info">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="admin">
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <!-- STAT CARDS -->
+    <div class="cards">
+
+      <div class="card">
+        <h3>Total Students</h3>
+        <p>128</p>
+      </div>
+
+      <div class="card">
+        <h3>Internship Posts</h3>
+        <p>54</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Applications</h3>
+        <p>320</p>
+      </div>
+
+      <div class="card">
+        <h3>Companies</h3>
+        <p>22</p>
+      </div>
+
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-section">
+      <h2>Recent Student Registrations</h2>
+
+      <table>
         <thead>
           <tr>
-            <th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Registered On</th>
+            <th>Action</th>
           </tr>
         </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-  </main>
 
+        <tbody>
+          <tr>
+            <td>Tshering Dorji</td>
+            <td>tshering@example.com</td>
+            <td>2025-02-10</td>
+            <td><button class="view-btn">View</button></td>
+          </tr>
+
+          <tr>
+            <td>Karma Wangchuk</td>
+            <td>karma@example.com</td>
+            <td>2025-02-09</td>
+            <td><button class="view-btn">View</button></td>
+          </tr>
+
+          <tr>
+            <td>Sonam Choden</td>
+            <td>sonam@example.com</td>
+            <td>2025-02-08</td>
+            <td><button class="view-btn">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
   <script src="./js/dashboard.js"></script>
+
 </body>
 </html>
