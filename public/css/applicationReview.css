@@ -1,0 +1,89 @@
+.content-area { padding: 25px; }
+
+.table-section { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+}
+
+thead {
+  background: #007bff;
+  color: white;
+}
+
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.status-badge { padding: 4px 10px; color:#fff; border-radius:20px; font-size:12px; }
+.status-pending { background: #ffaa00; }
+.status-accepted { background: #28a745; }
+.status-rejected { background: #e63946; }
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  background: #dc2626;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-edit, .btn-delete, .btn-view {
+  padding: 6px 10px;
+  color:white;
+  font-size:12px;
+  border-radius:6px;
+  cursor:pointer;
+  text-decoration:none;
+} 
+
+.btn-edit { background:#007bff; }
+.btn-delete { background:#d9534f; }
+.btn-view { background:#5c5c5c; }
+
+/* Modal */
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 400px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

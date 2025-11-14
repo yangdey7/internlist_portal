@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Review</title>
+
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/applicationReview.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="userManagement.html">Manage Users</a></li>
+      <li><a href="manageCompanies.html">Manage Companies</a></li>
+      <li><a href="internships.html">Internship Posts</a></li>
+      <li class="active"><a href="applicationReview.html">Applications</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#" class="logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- NAVBAR -->
+    <header>
+      <h2>Application Review</h2>
+      <div class="admin-info">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="admin">
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="content-area">
+
+      <div class="content-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h3>Student Applications</h3>
+        <button id="openAddModal" class="btn-primary">+ Add Application</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-section">
+        <table> 
+          <thead>
+            <tr>
+              <th>Sl No</th>
+              <th>Student</th>
+              <th>Internship</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="applicationTableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL (Add/Edit Application) -->
+  <div id="applicationModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Application</h2>
+
+      <form id="applicationForm">
+        <input type="hidden" id="applicationId">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName" required>
+
+        <label>Internship Title</label>
+        <input type="text" id="internshipTitle" required>
+
+        <label>Company</label>
+        <input type="text" id="companyName" required>
+
+        <label>Status</label>
+        <select id="status" required>
+          <option value="Pending">Pending</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="closeModal" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/applicationReview.js"></script>
+
+</body>
+</html>
