@@ -12,7 +12,6 @@ const logger = require("./logger")
 
 const cookieParser = require("cookie-parser");
 
-
 // Load environment variables
 dotenv.config();
 
@@ -25,6 +24,7 @@ connectDB()
 
 // Initialize express app
 const app = express();
+app.use(express.static('public'));
 
 // Security and Middleware
 
@@ -84,3 +84,4 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   logger.info(`Server running on http://localhost:${PORT}`);
 });
+
