@@ -1,40 +1,44 @@
-const loginForm = document.getElementById("loginForm");
-const msg = document.getElementById("msg");
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+  const emailField = form.querySelector('input[type="email"]');
+  const passwordField = form.querySelector('input[type="password"]');
 
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const loginData = {
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value,
-  };
+    const email = emailField.value.trim();
+    const password = passwordField.value.trim();
 
-  try {
-    const res = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(loginData),
-    });
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (!res.ok) {
-      msg.textContent = data.message || "Login failed";
-      msg.style.color = "red";
-      return;
+      if (!res.ok) {
+        alert(data.message || "Invalid credentials");
+        return;
+      }
+
+      // Save user info for frontend use
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      alert("Login successful!");
+
+      // Redirect based on role
+      if (data.user.role === "admin") {
+        window.location.href = "dashboard.html"; // admin view
+      } else {
+        window.location.href = "index.html"; // student view
+      }
+
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Something went wrong.");
     }
-
-    // save token
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
-
-    // redirect
-    if (data.user.role === "admin") {
-      window.location.href = "dashboard.html";
-    } else {
-      window.location.href = "index.html"; // user home
-    }
-  } catch (err) {
-    msg.textContent = "Server error";
-  }
+  });
 });

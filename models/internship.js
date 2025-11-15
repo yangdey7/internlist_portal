@@ -6,9 +6,9 @@ const internshipSchema = new mongoose.Schema(
       type: String,
       required: [true, "Please enter internship title"],
     },
-    company: {
+    category: {
       type: String,
-      required: [true, "Please enter company name"],
+      required: [true, "Please enter category of the internship"],
     },
     description: {
       type: String,

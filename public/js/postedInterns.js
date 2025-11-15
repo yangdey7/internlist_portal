@@ -20,9 +20,10 @@ async function loadInternships() {
 
       card.innerHTML = `
         <h3>${item.title}</h3>
-        <p><strong>Company:</strong> ${item.company}</p>
+        <p><strong>Category:</strong> ${item.category}</p>
         <p><strong>Location:</strong> ${item.location}</p>
         <p><strong>Duration:</strong> ${item.duration}</p>
+        <p><strong>Qualifications:</strong> ${item.qualification}</p>
         <p class="desc">${item.description.slice(0, 120)}...</p>
 
         <button class="apply-btn" onclick="applyNow('${item._id}')">

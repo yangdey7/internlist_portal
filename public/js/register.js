@@ -1,38 +1,43 @@
-const form = document.getElementById("registerForm");
-const msg = document.getElementById("msg");
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const userData = {
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
-    password: document.getElementById("password").value,
-    role: document.getElementById("role").value,
-  };
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const password = form.password.value.trim();
+    const confirmPassword = form.confirmPassword.value.trim();
 
-  try {
-    const res = await fetch("http://localhost:5000/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userData),
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      msg.textContent = data.message || "Registration failed";
-      msg.style.color = "red";
+    if (password !== confirmPassword) {
+      alert("Passwords do not match!");
       return;
     }
 
-    msg.textContent = "Registration successful!";
-    msg.style.color = "green";
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
 
-    setTimeout(() => {
-      window.location.href = "login.html";
-    }, 1500);
-  } catch (err) {
-    msg.textContent = "Server error";
-  }
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.message || "Registration failed");
+        return;
+      }
+
+      // Store user info in localStorage
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      alert("Registration successful! Redirecting...");
+      window.location.href = "index.html";
+
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong. Try again.");
+    }
+  });
 });

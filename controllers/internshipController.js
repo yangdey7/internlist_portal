@@ -4,11 +4,11 @@ const logger = require("../logger");
 // Create internship (admin only)
 exports.createInternship = async (req, res) => {
   try {
-    const { title, company, description, location, duration, stipend, qualification } = req.body;
+    const { title, category, description, location, duration, stipend, qualification } = req.body;
 
     const internship = await Internship.create({
       title,
-      company,
+      category,
       description,
       location,
       duration,
