@@ -48,6 +48,6 @@ function applyNow(internshipId) {
     return;
   }
 
-  // Later integrate with backend
-  alert("Application submitted! (Backend integration pending)");
+// Go to application form page
+  window.location.href = `application-form.html?internshipId=${internshipId}`;
 }

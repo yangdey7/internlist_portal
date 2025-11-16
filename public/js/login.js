@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const res = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",
-        credentials: "include",
+        credentials: "include", // send cookies
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
@@ -24,16 +24,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      // Save user info for frontend use
+      // Optional: store user info for frontend display
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      alert("Login successful!");
+      // Update navbar dynamically (if auth.js loaded)
+      if (typeof updateAuthButton === "function") {
+        updateAuthButton();
+      }
+
+      // alert("Login successful!");
 
       // Redirect based on role
       if (data.user.role === "admin") {
-        window.location.href = "dashboard.html"; // admin view
+        window.location.href = "dashboard.html";
       } else {
-        window.location.href = "index.html"; // student view
+        window.location.href = "studentHome.html";
       }
 
     } catch (error) {

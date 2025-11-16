@@ -17,21 +17,25 @@ exports.protect = async (req, res, next) => {
     ) {
       token = req.headers.authorization.split(" ")[1];
     }
+    
+    
 
     // Optional: Allow token from cookies (for web sessions)
-    if (!token && req.cookies?.token) {
-      token = req.cookies.token;
+    if (!token && req.cookies?.accessToken) {
+      token = req.cookies.accessToken;
     }
 
     if (!token) {
       return res.status(401).json({ message: "Not authorized, token missing" });
     }
+    
 
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // Fetch and sanitize user
     const user = await User.findById(decoded.id).select("name email role _id");
+    
     if (!user) {
       return res.status(401).json({ message: "User not found or deleted" });
     }
@@ -61,6 +65,7 @@ exports.protect = async (req, res, next) => {
 exports.authorize = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user) {
+      
       return res.status(401).json({ message: "Not authenticated" });
     }
 

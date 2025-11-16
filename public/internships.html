@@ -53,10 +53,11 @@
             <tr>
               <th>Sl No.</th>
               <th>Title</th>
-              <th>Company</th>
+              <th>Category</th>
               <th>Location</th>
-              <th>Payment</th>
+              <th>Stipend</th>
               <th>Duration</th>
+              <th>Posted at</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -78,11 +79,11 @@
       <form id="internshipForm">
         <input type="hidden" id="internshipId">
 
-        <label>Job Title</label>
+        <label>Internship Title</label>
         <input type="text" id="title" required>
 
-        <label>Company</label>
-        <input type="text" id="company" required>
+        <label>Category</label>
+        <input type="text" id="category" required>
 
         <label>Location</label>
         <input type="text" id="location" required>
@@ -93,6 +94,9 @@
         <label>Duration</label>
         <input type="text" id="duration" required>
 
+        <label>Qualifications</label>
+        <input type="text" id="qualification" required>
+        
         <label>Description</label>
         <textarea id="description" required></textarea>
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/application.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION BAR (same as index.html) -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="logo">
+      <span>Internship Portal</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="login.html" class="login-btn">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- APPLICATION FORM SECTION -->
+  <section class="application-section">
+    <div class="form-container">
+        <h2>Submit Your Application</h2>
+
+        <form id="applicationForm">
+        <label>Resume Link (Google Drive / PDF URL):</label>
+        <input type="url" id="resumeUrl" required placeholder="https://drive.google.com/...">
+
+        <button type="submit">Submit Application</button>
+        </form>
+
+        <p id="msg"></p>
+  </div>
+  </section>
+
+  <!-- FOOTER (same as index.html) -->
+  <footer>
+    <p>© 2025 Internship Portal. All rights reserved.</p>
+  </footer>
+
+  <script src="js/application.js"></script>
+
+</body>
+</html>

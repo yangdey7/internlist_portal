@@ -92,7 +92,6 @@ async function editApplication(id) {
   document.getElementById("internshipTitle").value = app.internshipTitle;
   document.getElementById("companyName").value = app.companyName;
   document.getElementById("status").value = app.status;
-
   document.getElementById("modalTitle").innerText = "Edit Application";
   document.getElementById("applicationModal").style.display = "flex";
 }

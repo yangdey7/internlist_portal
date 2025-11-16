@@ -4,6 +4,9 @@ const { body } = require("express-validator");
 const authController = require("../controllers/authController");
 const rateLimit = require("express-rate-limit");
 
+// IMPORT protect and authorize middleware
+const { protect, authorize } = require("../middleware/authMiddleware");
+
 // simple rate limiter for login to mitigate brute force
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -39,6 +42,14 @@ const loginValidation = [
 router.post("/register", registerValidation, authController.registerUser);
 router.post("/login", loginLimiter, loginValidation, authController.loginUser);
 router.post("/logout", authController.logoutUser);
+
+// NEW route to get logged-in user
+router.get("/me", protect, (req, res) => {
+  res.status(200).json({
+    success: true,
+    user: req.user // comes from protect middleware
+  });
+});
 
 // simple health endpoint
 router.get("/ping", (req, res) => res.json({ ok: true, route: "auth" }));

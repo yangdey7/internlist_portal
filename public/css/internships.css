@@ -61,7 +61,7 @@ tbody td {
 
 /* ACTION BUTTONS */
 .edit-btn {
-  background-color: #ffc107;
+  background-color: #379f4a;
   color: #000;
   border: none;
   padding: 6px 12px;
@@ -70,7 +70,7 @@ tbody td {
 }
 
 .edit-btn:hover {
-  background-color: #e0a800;
+  background-color: #286341;
 }
 
 .delete-btn {
@@ -90,7 +90,7 @@ tbody td {
 .modal {
   display: none;
   position: fixed;
-  z-index: 2000;
+  z-index: 9999 !important;   /* ensures modal stays above everything */
   left: 0;
   top: 0;
   width: 100%;
@@ -100,11 +100,19 @@ tbody td {
 
 .modal-content {
   background: white;
-  width: 450px;
-  margin: 8% auto;
+  width: 500px;
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+  /* perfect centered modal (fixes taskbar issue) */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+
+  z-index: 10000 !important;
 }
 
 .modal-content h2 {
@@ -129,4 +137,8 @@ textarea {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+body {
+  overflow: visible !important;
 }
