@@ -18,8 +18,7 @@
       <li><a href="dashboard.html">Dashboard</a></li>
       <li class="active"><a href="userManagement.html">Manage Users</a></li>
       <li><a href="internships.html">Internship Posts</a></li>
-      <li><a href="applicationReview.html">Applications</a></li>
-      <li><a href="#">Settings</a></li>
+      <li><a href="applicationReview.html">Manage Applications</a></li>
       <li><a href="#" class="logout">Logout</a></li>
     </ul>
   </div>
@@ -42,7 +41,7 @@
 
       <div class="content-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
         <h3>Manage Users</h3>
-        <button id="openAddModal" class="btn-primary">+ Add Student</button>
+        <!-- <button id="openAddModal" class="btn-primary">+ Add Student</button> -->
       </div>
 
       <!-- TABLE -->
@@ -53,7 +52,6 @@
               <th>Sl No.</th>
               <th>Name</th>
               <th>Email</th>
-              <th>Department</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -80,9 +78,6 @@
 
         <label>Email</label>
         <input type="email" id="email" required>
-
-        <label>Department</label>
-        <input type="text" id="department" required>
 
         <div class="modal-actions">
           <button type="submit" class="btn-primary">Save</button>

@@ -7,12 +7,10 @@ const User = require("../models/user");
 // ---------------------------------------------------
 exports.createApplication = async (req, res) => {
   try {
-    const { internship, resumeUrl } = req.body;
-
-    // applicant = logged-in user
+    const { internship } = req.body;
     const applicant = req.user.id;
 
-    // Check if internship exists
+    // Check internship exists
     const internshipExists = await Internship.findById(internship);
     if (!internshipExists) {
       return res.status(404).json({ message: "Internship not found" });
@@ -21,11 +19,18 @@ exports.createApplication = async (req, res) => {
     // Prevent duplicate applications
     const alreadyApplied = await Application.findOne({ internship, applicant });
     if (alreadyApplied) {
-      return res
-        .status(400)
-        .json({ message: "You already applied for this internship" });
+      return res.status(400).json({ message: "You already applied for this internship" });
     }
 
+    // Check file
+    if (!req.file) {
+      return res.status(400).json({ message: "Resume PDF is required" });
+    }
+
+    // Generate accessible URL
+    const resumeUrl = `/uploads/resumes/${req.file.filename}`;
+
+    // Create application
     const application = await Application.create({
       internship,
       applicant,
@@ -41,6 +46,7 @@ exports.createApplication = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 
 // ---------------------------------------------------
 // GET ALL APPLICATIONS (Admin Only)
@@ -94,9 +100,10 @@ exports.getApplicationsByInternship = async (req, res) => {
 // ---------------------------------------------------
 exports.updateStatus = async (req, res) => {
   try {
-    const { status } = req.body;
+    let { status } = req.body;
+    status = status.toLowerCase(); // convert to lowercase
 
-    if (!["pending", "approved", "rejected"].includes(status)) {
+    if (!["pending", "accepted", "rejected"].includes(status)) {
       return res.status(400).json({ message: "Invalid status" });
     }
 
@@ -118,6 +125,7 @@ exports.updateStatus = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 
 // ---------------------------------------------------
 // DELETE APPLICATION (Admin Only)

@@ -8,98 +8,84 @@ async function loadApplications() {
   try {
     const res = await fetch("/api/applications");
     const apps = await res.json();
-
     const tbody = document.getElementById("applicationTableBody");
     tbody.innerHTML = "";
 
     apps.forEach((app, i) => {
       const row = document.createElement("tr");
 
+      // Use lowercase for comparison and store as capitalized in <option> value
+      const status = app.status; // 'pending' | 'accepted' | 'rejected'
+
       row.innerHTML = `
         <td>${i + 1}</td>
-        <td>${app.studentName}</td>
-        <td>${app.internshipTitle}</td>
-        <td>${app.companyName}</td>
+        <td>${app.applicant?.name || "N/A"}</td>
+        <td>${app.internship?.title || "N/A"}</td>
         <td>
-          <span class="status-badge status-${app.status.toLowerCase()}">${app.status}</span>
+          <select class="status-select" data-id="${app._id}">
+            <option value="pending" ${status === "pending" ? "selected" : ""}>Pending</option>
+            <option value="accepted" ${status === "accepted" ? "selected" : ""}>Accepted</option>
+            <option value="rejected" ${status === "rejected" ? "selected" : ""}>Rejected</option>
+          </select>
         </td>
-        <td>${new Date(app.submittedAt).toLocaleDateString()}</td>
+        <td>${app.createdAt ? new Date(app.createdAt).toLocaleDateString() : "N/A"}</td>
         <td>
-          <button class="btn-edit" onclick="editApplication('${app._id}')">Edit</button>
           <button class="btn-delete" onclick="deleteApplication('${app._id}')">Delete</button>
         </td>
       `;
 
       tbody.appendChild(row);
-    });
 
+      // ------------------- Status color + change handler -------------------
+      const statusSelect = row.querySelector(".status-select");
+
+      // Set initial color
+      updateStatusColor(statusSelect);
+
+      // Update color and backend when changed
+      statusSelect.addEventListener("change", async (e) => {
+        const newStatus = e.target.value; // already lowercase
+        const id = e.target.dataset.id;
+
+        try {
+          await fetch(`/api/applications/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: newStatus }),
+          });
+
+          // Update color immediately
+          updateStatusColor(e.target);
+        } catch (err) {
+          console.error("Error updating status:", err);
+        }
+      });
+    });
   } catch (err) {
-    console.log("Error loading applications", err);
+    console.error("Error loading applications:", err);
   }
 }
 
-// ----------------------- MODAL HANDLING -----------------------
-function setupModal() {
-  const modal = document.getElementById("applicationModal");
-  document.getElementById("openAddModal").onclick = () => {
-    resetForm();
-    document.getElementById("modalTitle").innerText = "Add Application";
-    modal.style.display = "flex";
-  };
-  document.getElementById("closeModal").onclick = () => {
-    modal.style.display = "none";
-  };
+// ------------------- Status color helper -------------------
+function updateStatusColor(select) {
+  const value = select.value;
+  if (value === "pending") select.style.backgroundColor = "#ffaa00";
+  else if (value === "accepted") select.style.backgroundColor = "#28a745";
+  else if (value === "rejected") select.style.backgroundColor = "#e63946";
+  select.style.color = "#fff"; // text stays white
 }
 
-// Reset form fields
-function resetForm() {
-  document.getElementById("applicationForm").reset();
-  document.getElementById("applicationId").value = "";
-}
 
-// ----------------------- ADD / UPDATE APPLICATION -----------------------
-document.getElementById("applicationForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const id = document.getElementById("applicationId").value;
-  const data = {
-    studentName: document.getElementById("studentName").value,
-    internshipTitle: document.getElementById("internshipTitle").value,
-    companyName: document.getElementById("companyName").value,
-    status: document.getElementById("status").value
-  };
-
-  const url = id ? `/api/applications/${id}` : "/api/applications";
-  const method = id ? "PUT" : "POST";
-
-  await fetch(url, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data)
-  });
-
-  document.getElementById("applicationModal").style.display = "none";
-  loadApplications();
-});
-
-// ----------------------- EDIT -----------------------
-async function editApplication(id) {
-  const res = await fetch(`/api/applications/${id}`);
-  const app = await res.json();
-
-  document.getElementById("applicationId").value = id;
-  document.getElementById("studentName").value = app.studentName;
-  document.getElementById("internshipTitle").value = app.internshipTitle;
-  document.getElementById("companyName").value = app.companyName;
-  document.getElementById("status").value = app.status;
-  document.getElementById("modalTitle").innerText = "Edit Application";
-  document.getElementById("applicationModal").style.display = "flex";
-}
 
 // ----------------------- DELETE -----------------------
 async function deleteApplication(id) {
   if (!confirm("Are you sure you want to delete this application?")) return;
 
-  await fetch(`/api/applications/${id}`, { method: "DELETE" });
-  loadApplications();
+  try {
+    await fetch(`/api/applications/${id}`, { method: "DELETE" });
+    loadApplications();
+  } catch (err) {
+    console.error("Error deleting application:", err);
+  }
 }
+

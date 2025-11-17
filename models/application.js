@@ -14,11 +14,11 @@ const applicationSchema = new mongoose.Schema(
     },
     resumeUrl: {
       type: String,
-      required: [true, "Resume file URL required"],
+      required: [true, "Resume URL is required"],
     },
     status: {
       type: String,
-      enum: ["pending", "approved", "rejected"],
+      enum: ["pending", "accepted", "rejected"],
       default: "pending",
     },
   },

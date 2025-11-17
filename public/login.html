@@ -13,27 +13,30 @@
       <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" class="icon" alt="graduation cap">
 
       <h2>Internship Portal</h2>
-      <p class="subtitle">Student Login</p>
+      <p class="subtitle">User Login</p>
 
-      <form>
+      <form id="loginForm" novalidate>
+
         <label>Email address</label>
-        <input type="email" placeholder="example@gmail.com" required>
+        <input type="email" name="email" id="email" placeholder="example@gmail.com" required>
+        <small class="error" id="emailError"></small>
 
         <label>Password</label>
-        <input type="password" placeholder="Enter password" required>
+        <input type="password" name="password" id="password" placeholder="Enter password" required>
+        <small class="error" id="passwordError"></small>
 
         <a href="#" class="forgot">Forgot Password?</a>
 
         <button type="submit" class="btn">Sign in</button>
       </form>
-      
+
       <p class="signup-text">
         Don’t have an account? <a href="register.html" class="signup-link">Create one here</a>
       </p>
 
     </div>
   </div>
+
   <script src="js/login.js"></script>
-  <script src="js/auth.js"></script>
 </body>
 </html>

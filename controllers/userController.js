@@ -1,6 +1,8 @@
 // controllers/userController.js
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
+const Application = require("../models/application");
+const Internship = require("../models/internship"); 
 
 // READ all users
 exports.getAllUsers = async (req, res) => {
@@ -59,7 +61,33 @@ exports.deleteUser = async (req, res) => {
   }
 };
 
-// Simple profile route (for testing)
-exports.getUserProfile = (req, res) => {
-  res.json({ message: "User profile route working!" });
+// // Simple profile route (for testing)
+// exports.getUserProfile = (req, res) => {
+//   res.json({ message: "User profile route working!" });
+// };
+
+
+// Get User Profile + Applications
+exports.getUserProfile = async (req, res) => {
+  try {
+    // Fetch user info (exclude password)
+    const user = await User.findById(req.user.id).select("-password");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // Fetch all applications by user
+    const applications = await Application.find({ applicant: req.user.id })
+      .populate("internship", "title company status")  // show title + company + status
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      user,
+      applications,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

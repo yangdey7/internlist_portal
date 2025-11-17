@@ -1,4 +1,3 @@
-// routes/userRoutes.js
 const express = require("express");
 const router = express.Router();
 const {
@@ -11,11 +10,15 @@ const {
 
 const { protect, authorize } = require("../middleware/authMiddleware");
 
-// Simple profile test route for logged-in users
-router.get("/profile/test", protect, getUserProfile);
+// ------------------------
+// STUDENT PROFILE
+// ------------------------
+// Logged-in user profile with applications
+router.get("/profile", protect, getUserProfile);
 
-// router.post("/logout", authController.logoutUser);
-
+// ------------------------
+// EXISTING ADMIN/USER ROUTES
+// ------------------------
 // Only admins can see all users
 router.get("/", protect, authorize("admin"), getAllUsers);
 

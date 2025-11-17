@@ -27,7 +27,7 @@ async function loadInternships() {
         <p class="desc">${item.description.slice(0, 120)}...</p>
 
         <button class="apply-btn" onclick="applyNow('${item._id}')">
-          Apply Now
+          View Details
         </button>
       `;
 
@@ -40,14 +40,19 @@ async function loadInternships() {
   }
 }
 
+// -------------------------------
+// APPLY NOW BUTTON LOGIC
+// -------------------------------
 function applyNow(internshipId) {
   const user = localStorage.getItem("user");
 
   if (!user) {
-    window.location.href = "login.html";
+    // Save the intended internship page to redirect after login
+    localStorage.setItem("redirectAfterLogin", `/application.html?internshipId=${internshipId}`);
+    window.location.href = "login.html"; // redirect to login
     return;
   }
 
-// Go to application form page
-  window.location.href = `application-form.html?internshipId=${internshipId}`;
+  // If already logged in, go directly to application page
+  window.location.href = `/application.html?internshipId=${internshipId}`;
 }

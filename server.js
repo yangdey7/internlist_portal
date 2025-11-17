@@ -26,6 +26,9 @@ connectDB()
 const app = express();
 app.use(express.static('public'));
 
+
+app.use("/uploads", express.static("uploads"));
+
 // Security and Middleware
 
 // Parses JSON request body

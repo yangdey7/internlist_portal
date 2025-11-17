@@ -15,8 +15,7 @@
       <li class="active"><a href="dashboard.html">Dashboard</a></li>
       <li><a href="userManagement.html">Manage users</a></li>
       <li><a href="internships.html">Internship Posts</a></li>
-      <li><a href="applicationReview.html">Applications</a></li>
-      <li><a href="#">Settings</a></li>
+      <li><a href="applicationReview.html">Manage Applications</a></li>
       <li><a href="#" class="logout">Logout</a></li>
     </ul>
   </div>
@@ -34,7 +33,7 @@
     <!-- STAT CARDS -->
     <div class="cards">
 
-      <div class="card">
+      <div class="card" >
         <h3>Total Students</h3>
         <p>128</p>
       </div>
@@ -54,7 +53,7 @@
     <div class="table-section">
       <h2>Recent Student Registrations</h2>
 
-      <table>
+      <table id="recentUsersTable">
         <thead>
           <tr>
             <th>Name</th>
@@ -63,28 +62,8 @@
             <th>Action</th>
           </tr>
         </thead>
-
         <tbody>
-          <tr>
-            <td>Tshering Dorji</td>
-            <td>tshering@example.com</td>
-            <td>2025-02-10</td>
-            <td><button class="view-btn">View</button></td>
-          </tr>
-
-          <tr>
-            <td>Karma Wangchuk</td>
-            <td>karma@example.com</td>
-            <td>2025-02-09</td>
-            <td><button class="view-btn">View</button></td>
-          </tr>
-
-          <tr>
-            <td>Sonam Choden</td>
-            <td>sonam@example.com</td>
-            <td>2025-02-08</td>
-            <td><button class="view-btn">View</button></td>
-          </tr>
+          <!-- Dynamic rows will be added here -->
         </tbody>
       </table>
     </div>

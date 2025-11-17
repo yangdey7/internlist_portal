@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <!-- NAVIGATION BAR (same as index.html) -->
+  <!-- NAVIGATION BAR -->
   <nav class="navbar">
     <div class="logo">
       <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="logo">
@@ -17,35 +17,38 @@
     </div>
 
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="studentHome.html">Home</a></li>
       <li><a href="#features">Features</a></li>
-      <li><a href="register.html">Register</a></li>
-      <li><a href="login.html" class="login-btn">Login</a></li>
+      <li><a href="userProfile.html" id="profileLink">Profile</a></li>
+      <li><a href="#" id="authBtn" class="login-btn">Logout</a></li>
     </ul>
   </nav>
 
   <!-- APPLICATION FORM SECTION -->
   <section class="application-section">
     <div class="form-container">
-        <h2>Submit Your Application</h2>
+      <h2>Submit Your Application</h2>
 
-        <form id="applicationForm">
-        <label>Resume Link (Google Drive / PDF URL):</label>
-        <input type="url" id="resumeUrl" required placeholder="https://drive.google.com/...">
+      <div id="internshipDetails" class="internship-details"></div>
 
-        <button type="submit">Submit Application</button>
-        </form>
+      <form id="applicationForm" enctype="multipart/form-data">
+        <label>Upload Your Resume (PDF only, max 2MB):</label>
+        <input type="file" id="resumeFile" accept="application/pdf" required>
 
-        <p id="msg"></p>
-  </div>
+        <button type="submit">Apply Now</button>
+      </form>
+
+      <p id="msg"></p>
+    </div>
+
   </section>
 
-  <!-- FOOTER (same as index.html) -->
+  <!-- FOOTER -->
   <footer>
     <p>© 2025 Internship Portal. All rights reserved.</p>
   </footer>
 
+  <script src="js/auth.js"></script>
   <script src="js/application.js"></script>
-
 </body>
 </html>

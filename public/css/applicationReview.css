@@ -19,10 +19,38 @@ th, td {
   border-bottom: 1px solid #ddd;
 }
 
-.status-badge { padding: 4px 10px; color:#fff; border-radius:20px; font-size:12px; }
+/* .status-badge { padding: 4px 10px; color:#fff; border-radius:20px; font-size:12px; }
 .status-pending { background: #ffaa00; }
 .status-accepted { background: #28a745; }
-.status-rejected { background: #e63946; }
+.status-rejected { background: #e63946; } */
+
+/* Status dropdown styled like badges */
+.status-select {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  appearance: none; /* Remove default arrow in some browsers */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+  min-width: 90px;
+  background-color: #ffaa00; /* default Pending color */
+  border-radius: 10px;
+}
+
+/* Different colors for different options when selected */
+.status-select option[value="Pending"] { background-color: #ffaa00; color: #fff; }
+.status-select option[value="Accepted"] { background-color: #28a745; color: #fff; }
+.status-select option[value="Rejected"] { background-color: #e63946; color: #fff; }
+
+/* Update the select background color based on current value */
+.status-select:focus, .status-select:hover {
+  opacity: 0.9;
+}
+
 
 .btn-primary {
   background: #007bff;
@@ -43,16 +71,18 @@ th, td {
   cursor: pointer;
 }
 
-.btn-edit, .btn-delete, .btn-view {
+.btn-delete, .btn-view {
   padding: 6px 10px;
   color:white;
   font-size:12px;
-  border-radius:6px;
+  border-radius:10px;
   cursor:pointer;
   text-decoration:none;
+  border-color: #fff;
+  box-shadow: #131313;
 } 
 
-.btn-edit { background:#007bff; }
+/* .btn-edit { background:#007bff; } */
 .btn-delete { background:#d9534f; }
 .btn-view { background:#5c5c5c; }
 

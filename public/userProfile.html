@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile</title>
+    <link rel="stylesheet" href="css/userProfile.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="logo">
+            <span>Internship Portal</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="studentHome.html">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="userProfile.html" class="active">Profile</a></li>
+            <li><a href="index.html" id="authBtn" class="login-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN PROFILE CONTAINER -->
+    <div class="container">
+        <h1>User Profile</h1>
+
+        <div class="profile-box">
+            <h3>Account Information</h3>
+            <p><strong>Name:</strong> <span id="user-name"></span></p>
+            <p><strong>Email:</strong> <span id="user-email"></span></p>
+            <p><strong>Role:</strong> <span id="user-role"></span></p>
+        </div>
+
+        <h3>Your Applications</h3>
+        <table id="applications-table">
+            <thead>
+                <tr>
+                    <th>Internship Title</th>
+                    <th>Status</th>
+                    <th>Resume</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Internship Portal. All rights reserved.</p>
+    </footer>
+
+    <script src="js/userProfile.js"></script>
+</body>
+</html>
