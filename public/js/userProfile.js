@@ -1,5 +1,4 @@
 const API_BASE = "http://localhost:5000/api/users";
-const token = localStorage.getItem("token");
 
 // DOM elements
 const userNameEl = document.getElementById("user-name");
@@ -10,15 +9,20 @@ const applicationsTableBody = document.querySelector("#applications-table tbody"
 async function fetchProfile() {
     try {
         const res = await fetch(`${API_BASE}/profile`, {
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+            credentials: "include"   // 👈 sends the cookies!!!
         });
 
-        const data = await res.json();
-        console.log(data);
+        if (res.status === 401) {
+            alert("Session expired. Please login again.");
+            window.location.href = "login.html";
+            return;
+        }
 
-        if (!data.success) {
+        const data = await res.json();
+        console.log("PROFILE RESPONSE:", data);
+
+        // If backend does NOT include { success: true }
+        if (!data.user) {
             alert("Failed to load profile");
             return;
         }

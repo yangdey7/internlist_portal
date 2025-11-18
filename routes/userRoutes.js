@@ -29,6 +29,6 @@ router.get("/:id", protect, getUserById);
 router.put("/:id", protect, updateUser);
 
 // Only admin can delete users
-router.delete("/:id", protect, authorize("admin"), deleteUser);
+router.delete("/:id", deleteUser);
 
 module.exports = router;

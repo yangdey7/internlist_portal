@@ -70,24 +70,19 @@ exports.deleteUser = async (req, res) => {
 // Get User Profile + Applications
 exports.getUserProfile = async (req, res) => {
   try {
-    // Fetch user info (exclude password)
-    const user = await User.findById(req.user.id).select("-password");
+    const user = await User.findById(req.user.id).select("name email role");
 
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    // Fetch all applications by user
     const applications = await Application.find({ applicant: req.user.id })
-      .populate("internship", "title company status")  // show title + company + status
-      .sort({ createdAt: -1 });
+      .populate("internship", "title");
 
-    res.json({
+    return res.status(200).json({
       success: true,
       user,
       applications,
     });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+
+  } catch (err) {
+    console.error("Profile Error:", err);
+    return res.status(500).json({ message: "Server error" });
   }
 };

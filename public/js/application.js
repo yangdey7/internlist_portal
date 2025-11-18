@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const internshipId = urlParams.get("internshipId"); // ✅ match index.js
 
   if (!internshipId) {
-    msg.textContent = "No internship selected. Please go back.";
+    msg.textContent = "No internship selected. Please check.";
     return;
   }
 
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Render details
       internshipDetailsBox.innerHTML = `
         <h3>${data.title}</h3>
-        <p><strong>Company:</strong> ${data.company}</p>
+        <p><strong>Internship Title:</strong> ${data.title}</p>
         <p><strong>Location:</strong> ${data.location}</p>
         <p><strong>Category:</strong> ${data.category}</p>
         <p><strong>Duration:</strong> ${data.duration}</p>
@@ -82,16 +82,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const formData = new FormData();
     formData.append("resume", resume);
-    formData.append("studentId", studentId);
-    formData.append("internshipId", internshipId);
+    // formData.append("studentId", studentId);
+    formData.append("internship", internshipId);
+
 
     try {
-      const res = await fetch("http://localhost:5000/api/applications/upload", {
+      const res = await fetch("http://localhost:5000/api/applications/", {
         method: "POST",
         body: formData,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-        },
+        credentials: "include", 
       });
 
       const data = await res.json();

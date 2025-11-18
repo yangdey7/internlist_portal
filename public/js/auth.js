@@ -70,7 +70,7 @@ async function updateHeroSection() {
         } 
         else {
             // Default text for guests
-            heroTitle.textContent = "Welcome to the BTL Internship Portal";
+            heroTitle.textContent = "Welcome to the Internship Portal";
             heroSubtitle.textContent =
                 "Your gateway to managing your internship applications, tracking progress, and connecting with opportunities—all in one platform.";
         }
@@ -91,7 +91,6 @@ async function logoutUser() {
         });
 
         if (res.ok) {
-            alert("Logged out successfully");
             window.location.href = "index.html"; // Reload to reset hero text
         } else {
             const data = await res.json();
