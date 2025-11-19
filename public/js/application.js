@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Get internship ID from URL
   const urlParams = new URLSearchParams(window.location.search);
-  const internshipId = urlParams.get("internshipId"); // ✅ match index.js
+  const internshipId = urlParams.get("internshipId"); 
 
   if (!internshipId) {
     msg.textContent = "No internship selected. Please check.";

@@ -6,7 +6,6 @@ exports.createInternship = async (req, res) => {
   try {
     const { title, category, description, location, duration, stipend, qualification } = req.body;
     console.log(res.body);
-    
 
     const internship = await Internship.create({
       title,
@@ -18,10 +17,7 @@ exports.createInternship = async (req, res) => {
       qualification,
       postedBy: req.user?._id || null,
     });
-    console.log(internship);
-    
 
-    // logger.info(`Internship created: ${internship.title} at ${internship.company}`);
     res.status(201).json(internship);
   } catch (err) {
     logger.error(`Error creating internship: ${err.message}`);

@@ -65,6 +65,7 @@ if (process.env.NODE_ENV === "production") {
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
+const passwordRoutes = require("./routes/passwordRoutes");
 const internshipRoutes = require("./routes/internshipRoutes");
 const userRoutes = require("./routes/userRoutes");
 const adminRoutes = require("./routes/adminRoutes");
@@ -75,16 +76,11 @@ app.use("/api/auth", authRoutes);
 app.use("/api/internships", internshipRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
-
-app.get("/", (req, res) => {
-  res.send("Welcome to InternListPortal API");
-});
+app.use("/api/password", passwordRoutes);
 
 app.get("/dashboard", (req, res) => {
   res.sendFile(__dirname + "/public/dashboard.html");
 });
-
-
 
 // Global Error Handling
 app.use((err, req, res, next) => {

@@ -7,7 +7,7 @@ const Internship = require("../models/internship");
 // READ all users
 exports.getAllUsers = async (req, res) => {
   try {
-    const users = await User.find().select("-password"); // exclude password
+    const users = await User.find().select("-password"); 
     res.status(200).json(users);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -60,11 +60,6 @@ exports.deleteUser = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
-
-// // Simple profile route (for testing)
-// exports.getUserProfile = (req, res) => {
-//   res.json({ message: "User profile route working!" });
-// };
 
 
 // Get User Profile + Applications

@@ -1,10 +1,6 @@
 // utils/generateToken.js
 const jwt = require("jsonwebtoken");
 
-/**
- * Generate short-lived access token (default: 1 hour)
- * and optionally a refresh token (default: 7 days)
- */
 const generateToken = (user) => {
   const payload = {
     id: user._id || user.id,

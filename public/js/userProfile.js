@@ -9,7 +9,7 @@ const applicationsTableBody = document.querySelector("#applications-table tbody"
 async function fetchProfile() {
     try {
         const res = await fetch(`${API_BASE}/profile`, {
-            credentials: "include"   // 👈 sends the cookies!!!
+            credentials: "include"   // sends the cookies!!!
         });
 
         if (res.status === 401) {

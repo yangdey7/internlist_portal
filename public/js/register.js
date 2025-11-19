@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const res = await fetch("http://localhost:5000/api/auth/register", {
         method: "POST",
-        credentials: "include", // send cookies if needed
+        credentials: "include", 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
