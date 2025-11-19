@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Internship Portal - Login</title>
   <link rel="stylesheet" href="css/login.css" />
+  <style>
+    /* Hide OTP input initially */
+    #otpContainer {
+      display: none;
+    }
+  </style>
 </head>
 <body>
-
   <div class="container">
     <div class="login-box">
       <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" class="icon" alt="graduation cap">
@@ -16,7 +21,6 @@
       <p class="subtitle">User Login</p>
 
       <form id="loginForm" novalidate>
-
         <label>Email address</label>
         <input type="email" name="email" id="email" placeholder="example@gmail.com" required>
         <small class="error" id="emailError"></small>
@@ -25,15 +29,20 @@
         <input type="password" name="password" id="password" placeholder="Enter password" required>
         <small class="error" id="passwordError"></small>
 
-        <a href="forgot-password.html" class="forgot">Forgot Password?</a>
+        <!-- OTP container hidden initially -->
+        <div id="otpContainer">
+          <label>OTP</label>
+          <input type="text" name="otp" id="otp" placeholder="Enter OTP" required>
+          <small class="error" id="otpError"></small>
+        </div>
 
+        <a href="forgot-password.html" class="forgot">Forgot Password?</a>
         <button type="submit" class="btn">Sign in</button>
       </form>
 
       <p class="signup-text">
         Don’t have an account? <a href="register.html" class="signup-link">Create one here</a>
       </p>
-
     </div>
   </div>
 

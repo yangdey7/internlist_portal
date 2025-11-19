@@ -70,6 +70,7 @@ const internshipRoutes = require("./routes/internshipRoutes");
 const userRoutes = require("./routes/userRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
+const otpRoutes = require("./routes/otpRoutes");
 
 app.use("/api/applications", applicationRoutes);
 app.use("/api/auth", authRoutes);
@@ -77,6 +78,7 @@ app.use("/api/internships", internshipRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/password", passwordRoutes);
+app.use("/api/otp", otpRoutes);
 
 app.get("/dashboard", (req, res) => {
   res.sendFile(__dirname + "/public/dashboard.html");

@@ -19,10 +19,16 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ["student", "admin"], default: "student" },
 
     // -----------------------------
-    // 🔐 Password Reset Fields
+    // Password Reset Fields
     // -----------------------------
     resetPasswordToken: { type: String },
     resetPasswordExpires: { type: Date },
+
+    // -----------------------------------
+    // OTP Authentication Fields (ADD THESE)
+    // -----------------------------------
+    otp: { type: String },
+    otpExpires: { type: Date },
   },
   { timestamps: true }
 );

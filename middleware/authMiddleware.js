@@ -56,7 +56,7 @@ exports.authorize = (...allowedRoles) => {
         message: "Forbidden: You do not have permission.",
       });
     }
-
+    
     next();
   };
 };

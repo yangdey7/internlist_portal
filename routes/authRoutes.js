@@ -1,20 +1,26 @@
 const express = require("express");
 const router = express.Router();
 const { body } = require("express-validator");
-const authController = require("../controllers/authController");
 const rateLimit = require("express-rate-limit");
 
-// IMPORT protect and authorize middleware
-const { protect, authorize } = require("../middleware/authMiddleware");
+// Controllers
+const authController = require("../controllers/authController");
 
-// simple rate limiter for login to mitigate brute force
+// Middleware
+const { protect } = require("../middleware/authMiddleware");
+
+// ----------------------------
+// Rate limiter for login
+// ----------------------------
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 10, // limit each IP to 10 requests per windowMs
   message: { message: "Too many login attempts. Please try again later." },
 });
 
+// ----------------------------
 // Validation rules
+// ----------------------------
 const registerValidation = [
   body("name").trim().notEmpty().withMessage("Name is required"),
   body("email").isEmail().withMessage("Valid email required"),
@@ -38,20 +44,27 @@ const loginValidation = [
   body("password").exists().withMessage("Password is required"),
 ];
 
-// Routes
+// ----------------------------
+// OTP routes
+// ----------------------------
+const { generateOTP, verifyOTP } = require("../controllers/otpController");
+
+router.post("/send-otp", generateOTP);
+router.post("/verify-otp", verifyOTP);
+
+// ----------------------------
+// Auth routes
+// ----------------------------
 router.post("/register", registerValidation, authController.registerUser);
 router.post("/login", loginLimiter, loginValidation, authController.loginUser);
 router.post("/logout", authController.logoutUser);
 
-// NEW route to get logged-in user
+// Get logged-in user info
 router.get("/me", protect, (req, res) => {
-  res.status(200).json({
-    success: true,
-    user: req.user // comes from protect middleware
-  });
+  res.status(200).json({ success: true, user: req.user });
 });
 
-// simple health endpoint
+// Simple health check
 router.get("/ping", (req, res) => res.json({ ok: true, route: "auth" }));
 
 module.exports = router;
