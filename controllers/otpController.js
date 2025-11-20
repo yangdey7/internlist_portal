@@ -41,15 +41,10 @@ exports.verifyOTP = async (req, res) => {
     if (!user) return res.status(404).json({ message: "User not found" });
 
     const hashedOTP = crypto.createHash("sha256").update(otp).digest("hex");
-    // console.log("User OTP in DB:", user.otp);
-    // console.log("OTP sent from client:", otp);
-    // console.log("Hashed OTP client:", hashedOTP);
-    // console.log("Current time:", Date.now(), "Expires at:", user.otpExpires);
 
     if (!user.otp || user.otpExpires < Date.now() || user.otp !== hashedOTP) {
       return res.status(400).json({ message: "Invalid or expired OTP" });
     }
-
 
     // Clear OTP fields
     user.otp = undefined;

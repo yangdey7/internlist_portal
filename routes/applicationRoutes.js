@@ -39,9 +39,7 @@ const upload = multer({
   },
 });
 
-// ------------------------
 // STUDENT ROUTES
-// ------------------------
 router.post(
   "/",
   protect,
@@ -52,9 +50,7 @@ router.post(
 
 router.get("/me", protect, authorize("student"), getMyApplications);
 
-// ------------------------
 // ADMIN ROUTES
-// ------------------------
 router.get("/", protect, authorize("admin"), getAllApplications);
 
 router.get(

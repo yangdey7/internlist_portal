@@ -82,7 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const formData = new FormData();
     formData.append("resume", resume);
-    // formData.append("studentId", studentId);
     formData.append("internship", internshipId);
 
 
