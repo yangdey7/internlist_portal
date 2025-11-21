@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       } else {
         // Step 2: verify OTP
-        const res = await fetch("h/api/otp/verify-otp", {
+        const res = await fetch("/api/otp/verify-otp", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include", // send HttpOnly cookies

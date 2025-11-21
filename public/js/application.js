@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // -----------------------------------------------------
   async function loadInternshipDetails() {
     try {
-      const res = await fetch(`http://localhost:5000/api/internships/${internshipId}`);
+      const res = await fetch(`/api/internships/${internshipId}`);
       const data = await res.json();
 
       if (!res.ok || !data) {
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     try {
-      const res = await fetch("http://localhost:5000/api/applications/", {
+      const res = await fetch("/api/applications/", {
         method: "POST",
         body: formData,
         credentials: "include", 

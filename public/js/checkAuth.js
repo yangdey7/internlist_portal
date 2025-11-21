@@ -3,7 +3,7 @@
 // Check if user is logged in by calling a protected route
 async function checkAuth() {
   try {
-    const res = await fetch("http://localhost:5000/api/users/profile", {
+    const res = await fetch("/api/users/profile", {
       credentials: "include", // send HttpOnly cookies
     });
 
@@ -25,7 +25,7 @@ async function checkAuth() {
 // Logout function
 async function logout() {
   try {
-    const res = await fetch("http://localhost:5000/api/auth/logout", {
+    const res = await fetch("/api/auth/logout", {
       method: "POST",
       credentials: "include"
     });

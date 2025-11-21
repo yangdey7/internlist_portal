@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function checkAuth() {
   try {
-    const res = await fetch("http://localhost:5000/api/users/profile", {
+    const res = await fetch("/api/users/profile", {
       credentials: "include" // send HttpOnly cookies
     });
 
@@ -50,7 +50,7 @@ function initLogout() {
 
 async function logout() {
   try {
-    const res = await fetch("http://localhost:5000/api/auth/logout", {
+    const res = await fetch("/api/auth/logout", {
       method: "POST",
       credentials: "include"
     });
@@ -63,7 +63,7 @@ async function logout() {
 
 async function loadUsers() {
   try {
-    const res = await fetch("http://localhost:5000/api/admin/getAllUser", {
+    const res = await fetch("/api/admin/getAllUser", {
       credentials: "include"
     });
 

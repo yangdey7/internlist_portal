@@ -4,7 +4,7 @@ async function loadInternships() {
   const container = document.getElementById("internshipList");
 
   try {
-    const res = await fetch("http://localhost:5000/api/internships");
+    const res = await fetch("/api/internships");
     const data = await res.json();
 
     container.innerHTML = ""; // clear loading text

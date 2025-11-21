@@ -1,5 +1,4 @@
-// auth.js
-const API_URL = "http://localhost:5000"; // backend
+
 
 // On page load, update navbar & hero
 document.addEventListener("DOMContentLoaded", updateAuthState);
@@ -18,7 +17,7 @@ async function updateAuthButton() {
     if (!authBtn) return;
 
     try {
-        const res = await fetch(`${API_URL}/api/auth/me`, {
+        const res = await fetch(`/api/auth/me`, {
             method: "GET",
             credentials: "include"
         });
@@ -54,7 +53,7 @@ async function updateHeroSection() {
     if (!heroTitle) return;
 
     try {
-        const res = await fetch(`${API_URL}/api/auth/me`, {
+        const res = await fetch(`/api/auth/me`, {
             method: "GET",
             credentials: "include"
         });
@@ -85,7 +84,7 @@ async function updateHeroSection() {
 --------------------------------*/
 async function logoutUser() {
     try {
-        const res = await fetch(`${API_URL}/api/auth/logout`, {
+        const res = await fetch(`/api/auth/logout`, {
             method: "POST",
             credentials: "include"
         });

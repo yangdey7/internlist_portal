@@ -1,4 +1,3 @@
-const API_BASE = "http://localhost:5000/api/users";
 
 // DOM elements
 const userNameEl = document.getElementById("user-name");
@@ -8,7 +7,7 @@ const applicationsTableBody = document.querySelector("#applications-table tbody"
 
 async function fetchProfile() {
     try {
-        const res = await fetch(`${API_BASE}/profile`, {
+        const res = await fetch(`/profile`, {
             credentials: "include"   // sends the cookies!!!
         });
 
