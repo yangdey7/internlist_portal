@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       if (!otpStep) {
         // Step 1: check email/password and request OTP
-        const res = await fetch("http://localhost:5000/api/auth/login", {
+        const res = await fetch("/api/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       } else {
         // Step 2: verify OTP
-        const res = await fetch("http://localhost:5000/api/otp/verify-otp", {
+        const res = await fetch("h/api/otp/verify-otp", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include", // send HttpOnly cookies
