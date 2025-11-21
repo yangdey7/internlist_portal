@@ -40,7 +40,7 @@ async function fetchProfile() {
                 <td>${app.internship?.title || "Untitled"}</td>
                 <td>${app.status}</td>
                 <td>
-                    <a href="http://localhost:5000${app.resumeUrl}" target="_blank">
+                    <a href="${app.resumeUrl}" target="_blank">
                         View Resume
                     </a>
                 </td>
