@@ -13,8 +13,8 @@ const { protect } = require("../middleware/authMiddleware");
 // Rate limiter for login
 // ----------------------------
 const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // limit each IP to 10 requests per windowMs
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 5, // limit each IP to 5 requests per windowMs
   message: { message: "Too many login attempts. Please try again later." },
 });
 

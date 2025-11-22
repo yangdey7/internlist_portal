@@ -35,7 +35,13 @@ app.use("/uploads", express.static("uploads"));
 app.use(express.json());
 
 // Allows cross-origin requests (frontend can talk to backend)
-app.use(cors());
+// app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:3000", 
+    credentials: true
+  })
+);
 
 // Adds secure HTTP headers (prevents clickjacking, XSS, MIME sniffing)
 app.use(helmet());

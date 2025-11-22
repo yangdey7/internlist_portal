@@ -21,19 +21,20 @@ async function loadInternshipPosts() {
     posts.forEach((post, index) => {
       const tr = document.createElement("tr");
 
+      // Sanitize all user-generated content before inserting
       tr.innerHTML = `
-        <td>${index + 1}</td>
-        <td>${post.title}</td>
-        <td>${post.category}</td>
-        <td>${post.location}</td>
-        <td>${post.stipend || "N/A"}</td>
-        <td>${post.duration || "N/A"}</td>
-        <td>${formatDate(post.createdAt)}</td>
+        <td>${DOMPurify.sanitize(String(index + 1))}</td>
+        <td>${DOMPurify.sanitize(post.title)}</td>
+        <td>${DOMPurify.sanitize(post.category)}</td>
+        <td>${DOMPurify.sanitize(post.location)}</td>
+        <td>${DOMPurify.sanitize(post.stipend) || "N/A"}</td>
+        <td>${DOMPurify.sanitize(post.duration) || "N/A"}</td>
+        <td>${DOMPurify.sanitize(formatDate(post.createdAt))}</td>
         <td>
           <div class="action-menu">
             <div class="action-dropdown">
-              <button class="edit-btn" data-id="${post._id}">Edit</button>
-              <button class="delete-btn" data-id="${post._id}">Delete</button>
+              <button class="edit-btn" data-id="${DOMPurify.sanitize(post._id)}">Edit</button>
+              <button class="delete-btn" data-id="${DOMPurify.sanitize(post._id)}">Delete</button>
             </div>
           </div>
         </td>
@@ -58,7 +59,6 @@ function formatDate(dateString) {
   });
 }
 
-
 /* -------------------------------
    3. Edit Internship
 ---------------------------------*/
@@ -67,20 +67,19 @@ document.addEventListener("click", async (event) => {
 
   const id = event.target.dataset.id;
 
-  // Fetch internship details
   const res = await fetch(`/api/internships/${id}`);
   const post = await res.json();
 
-  // Fill modal form
+  // Fill modal form with sanitized values
   document.getElementById("modalTitle").textContent = "Edit Internship";
-  document.getElementById("internshipId").value = id;
-  document.getElementById("title").value = post.title;
-  document.getElementById("category").value = post.category;
-  document.getElementById("description").value = post.description;
-  document.getElementById("location").value = post.location;
-  document.getElementById("duration").value = post.duration;
-  document.getElementById("stipend").value = post.stipend || "";
-  document.getElementById("qualification").value = post.qualification;
+  document.getElementById("internshipId").value = DOMPurify.sanitize(post._id);
+  document.getElementById("title").value = DOMPurify.sanitize(post.title);
+  document.getElementById("category").value = DOMPurify.sanitize(post.category);
+  document.getElementById("description").value = DOMPurify.sanitize(post.description);
+  document.getElementById("location").value = DOMPurify.sanitize(post.location);
+  document.getElementById("duration").value = DOMPurify.sanitize(post.duration);
+  document.getElementById("stipend").value = DOMPurify.sanitize(post.stipend || "");
+  document.getElementById("qualification").value = DOMPurify.sanitize(post.qualification);
   document.getElementById("internshipModal").style.display = "block";
 });
 
@@ -98,7 +97,7 @@ document.addEventListener("click", async (event) => {
     method: "DELETE"
   });
 
-  loadInternshipPosts(); // refresh table
+  loadInternshipPosts();
 });
 
 /* -------------------------------
@@ -110,13 +109,13 @@ document.getElementById("internshipForm").addEventListener("submit", async (e) =
   const id = document.getElementById("internshipId").value;
 
   const data = {
-    title: document.getElementById("title").value,
-    category: document.getElementById("category").value,
-    description: document.getElementById("description").value,
-    location: document.getElementById("location").value,
-    duration: document.getElementById("duration").value,
-    stipend: document.getElementById("stipend").value,
-    qualification: document.getElementById("qualification").value
+    title: DOMPurify.sanitize(document.getElementById("title").value),
+    category: DOMPurify.sanitize(document.getElementById("category").value),
+    description: DOMPurify.sanitize(document.getElementById("description").value),
+    location: DOMPurify.sanitize(document.getElementById("location").value),
+    duration: DOMPurify.sanitize(document.getElementById("duration").value),
+    stipend: DOMPurify.sanitize(document.getElementById("stipend").value),
+    qualification: DOMPurify.sanitize(document.getElementById("qualification").value)
   };
 
   const method = id ? "PUT" : "POST";
@@ -129,8 +128,7 @@ document.getElementById("internshipForm").addEventListener("submit", async (e) =
   });
 
   document.getElementById("internshipModal").style.display = "none";
-
-  loadInternshipPosts(); // refresh
+  loadInternshipPosts();
 });
 
 /* Close modal */
@@ -138,10 +136,10 @@ document.getElementById("closeModal").addEventListener("click", () => {
   document.getElementById("internshipModal").style.display = "none";
 });
 
-// OPEN "Add Internship" Modal
+/* Open "Add Internship" Modal */
 document.getElementById("openAddModal").addEventListener("click", () => {
   document.getElementById("modalTitle").textContent = "Add Internship";
-  document.getElementById("internshipId").value = "";  // ensure create mode
-  document.getElementById("internshipForm").reset();   // clear form
+  document.getElementById("internshipId").value = "";
+  document.getElementById("internshipForm").reset();
   document.getElementById("internshipModal").style.display = "block";
 });

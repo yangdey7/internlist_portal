@@ -71,11 +71,11 @@ exports.loginUser = async (req, res) => {
     const hashedOTP = crypto.createHash("sha256").update(otp).digest("hex");
 
     user.otp = hashedOTP;
-    user.otpExpires = Date.now() + 5 * 60 * 1000; // 5 minutes
+    user.otpExpires = Date.now() + 2 * 60 * 1000; // 5 minutes
     await user.save({ validateBeforeSave: false });
 
     // Send OTP via email
-    const message = `Your One-Time Password (OTP) is: ${otp}. It expires in 5 minutes.`;
+    const message = `Your One-Time Password (OTP) is: ${otp}. It expires in 2 minutes.`;
     await sendEmail(user.email, "Your OTP for Login", message);
 
     return res.status(200).json({
