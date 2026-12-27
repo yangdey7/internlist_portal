@@ -46,15 +46,6 @@ The project has no seeded administrator or sample listings. Use two test account
 5. **Apply** as the student. Choose **View Details** on the listing, attach a sample PDF up to 2 MiB, and select **Apply Now**. Each student can apply once per internship. Open **Profile** to confirm the application is `pending`.
 6. **Review the application** as the administrator. Open **Manage Applications**, select **View Resume**, then change the status to **Accepted** or **Rejected**. Refresh the student's **Profile** to see the decision.
 
-`npm test` currently exits with a placeholder error. Use the checks above to verify a local setup.
-
-
-## Local development notes
-
-- **Uploads** require a writable `uploads/resumes/` directory. If you clear out the PDFs, keep the directory in place.
-- **Internship Posts** loads DOMPurify from cdnjs. If the form opens but fails to save, check that your browser can load the script in [internships.html](public/internships.html).
-- **Access control** needs review before exposing the server. Some user management routes lack authorization checks, and registration accepts a client-supplied role.
-- **Host configuration** assumes `http://localhost:5000` in [forgot-password.html](public/forgot-password.html), [reset-password.html](public/reset-password.html), and [dashboard.js](public/js/dashboard.js). Changing `FRONTEND_URL` alone leaves those requests pointing at localhost.
 
 ### Optional ngrok configuration
 
