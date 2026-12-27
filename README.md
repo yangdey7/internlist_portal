@@ -20,21 +20,6 @@ If you already have a checkout, run `npm ci` in the project root. If the ngrok d
 
 ### 2. Configure the environment
 
-Create a local `.env` beside `server.js`. Replace the placeholders and adjust `MONGO_URI` if you use a different database. Keep the file out of version control.
-
-```dotenv
-NODE_ENV=development
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/internlistportal
-FRONTEND_URL=http://localhost:5000
-JWT_SECRET=replace-with-random-secret
-JWT_REFRESH_SECRET=replace-with-another-random-secret
-JWT_EXPIRES=1h
-JWT_REFRESH_EXPIRES=7d
-EMAIL_USER=your-sender@gmail.com
-EMAIL_PASS=your-gmail-app-password
-```
-
 Run this command twice and use a different output for each JWT secret.
 
 ```sh
