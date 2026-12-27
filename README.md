@@ -36,11 +36,6 @@ npm run dev
 
 Nodemon restarts the server when files change. Use `npm start` to run without automatic restarts. Wait for **Connected to MongoDB**, then open [http://localhost:5000](http://localhost:5000).
 
-| Check | Expected result |
-| --- | --- |
-| [GET /api/auth/ping](http://localhost:5000/api/auth/ping) | `{"ok":true,"route":"auth"}` confirms Express is responding. |
-| [GET /api/internships](http://localhost:5000/api/internships) | A JSON array confirms the database query works. A new database returns `[]`. |
-
 The server starts listening before MongoDB connects. If only the first check passes, check `MONGO_URI` and the MongoDB service. The server writes logs to `logs/combined.log` and `logs/error.log`.
 
 ## Try the application workflow
@@ -56,15 +51,6 @@ The project has no seeded administrator or sample listings. Use two test account
 
 `npm test` currently exits with a placeholder error. Use the checks above to verify a local setup.
 
-## Code guide
-
-| Location | Responsibility |
-| --- | --- |
-| [server.js](server.js), [config/db.js](config/db.js) | Start Express, mount API routes and static files, and connect to MongoDB. |
-| [routes/](routes/), [controllers/](controllers/) | Handle authentication, password resets, users, internships, and applications. [Application routes](routes/applicationRoutes.js) configure Multer's PDF and size checks. |
-| [models/](models/) | Define the user, internship, and application schemas. |
-| [middleware/authMiddleware.js](middleware/authMiddleware.js), [utils/](utils/) | Check the JWT in the HttpOnly `accessToken` cookie, enforce role checks on protected routes, issue tokens, and send email. |
-| [public/](public/), [public/js/](public/js/) | Render the student and administrator pages and call the API. |
 
 ## Local development notes
 
