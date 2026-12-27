@@ -1,93 +1,99 @@
 # InternListPortal
 
+InternListPortal is a web app for posting internships and managing applications. Anyone can browse openings. Students sign in to apply with a PDF résumé and track decisions in their profile. Administrators publish listings, review applications, and manage user accounts.
 
+[Express](server.js) serves the HTML, CSS, and JavaScript in [public/](public/) alongside the JSON API. Mongoose stores users, internships, and applications in MongoDB. Résumés stay on disk. The frontend needs no separate build or server.
 
-## Getting started
+> **Use sample data for local development.** Express serves `/uploads` publicly, and Git tracks files in `uploads/resumes/`. Anyone with a résumé URL can open it. Deleting an application leaves its PDF on disk.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Run locally
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 1. Install dependencies
 
-## Add your files
+You'll need Node.js with npm and a running MongoDB instance. These instructions use Node.js 22. Login and password resets also need a Gmail account that can send mail through Nodemailer.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/Yangdey/internlistportal.git
-git branch -M main
-git push -uf origin main
+```sh
+git clone https://gitlab.com/Yangdey/internlistportal.git
+cd internlistportal
+npm ci
 ```
 
-## Integrate with your tools
+If you already have a checkout, run `npm ci` in the project root. If the ngrok download fails during installation, skip the development dependencies with `npm ci --omit=dev` and use `npm start` in step 3.
 
-- [ ] [Set up project integrations](https://gitlab.com/Yangdey/internlistportal/-/settings/integrations)
+### 2. Configure the environment
 
-## Collaborate with your team
+Create a local `.env` beside `server.js`. Replace the placeholders and adjust `MONGO_URI` if you use a different database. Keep the file out of version control.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```dotenv
+NODE_ENV=development
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/internlistportal
+FRONTEND_URL=http://localhost:5000
+JWT_SECRET=replace-with-random-secret
+JWT_REFRESH_SECRET=replace-with-another-random-secret
+JWT_EXPIRES=1h
+JWT_REFRESH_EXPIRES=7d
+EMAIL_USER=your-sender@gmail.com
+EMAIL_PASS=your-gmail-app-password
+```
 
-## Test and Deploy
+Run this command twice and use a different output for each JWT secret.
 
-Use the built-in continuous integration in GitLab.
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+[The mail helper](utils/sendEmail.js) uses `EMAIL_USER` and `EMAIL_PASS` to send login codes and password reset links. `FRONTEND_URL` sets the base URL for reset links, which expire after five minutes.
 
-***
+### 3. Start and verify
 
-# Editing this README
+```sh
+npm run dev
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Nodemon restarts the server when files change. Use `npm start` to run without automatic restarts. Wait for **Connected to MongoDB**, then open [http://localhost:5000](http://localhost:5000).
 
-## Suggestions for a good README
+| Check | Expected result |
+| --- | --- |
+| [GET /api/auth/ping](http://localhost:5000/api/auth/ping) | `{"ok":true,"route":"auth"}` confirms Express is responding. |
+| [GET /api/internships](http://localhost:5000/api/internships) | A JSON array confirms the database query works. A new database returns `[]`. |
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+The server starts listening before MongoDB connects. If only the first check passes, check `MONGO_URI` and the MongoDB service. The server writes logs to `logs/combined.log` and `logs/error.log`.
 
-## Name
-Choose a self-explaining name for your project.
+## Try the application workflow
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+The project has no seeded administrator or sample listings. Use two test accounts with inboxes you can access. Separate browser profiles let you keep both accounts signed in.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1. **Register both accounts** at [Register](http://localhost:5000/register.html). The form creates students. Each password needs at least eight characters, including uppercase and lowercase letters, a number, and a symbol.
+2. **Set up an administrator** in your local development database. Find one test account by email in the `users` collection and change its `role` from `student` to `admin`. Leave the second account as a student.
+3. **Sign in** to each account at [Login](http://localhost:5000/login.html). Submit your email and password, then enter the six-digit code from your inbox. The code expires after two minutes. The login endpoint allows five requests per IP address every ten minutes.
+4. **Publish an internship** as the administrator. From the dashboard, open **Internship Posts → + Add Internship**, complete the form, and select **Save**.
+5. **Apply** as the student. Choose **View Details** on the listing, attach a sample PDF up to 2 MiB, and select **Apply Now**. Each student can apply once per internship. Open **Profile** to confirm the application is `pending`.
+6. **Review the application** as the administrator. Open **Manage Applications**, select **View Resume**, then change the status to **Accepted** or **Rejected**. Refresh the student's **Profile** to see the decision.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+`npm test` currently exits with a placeholder error. Use the checks above to verify a local setup.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Code guide
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+| Location | Responsibility |
+| --- | --- |
+| [server.js](server.js), [config/db.js](config/db.js) | Start Express, mount API routes and static files, and connect to MongoDB. |
+| [routes/](routes/), [controllers/](controllers/) | Handle authentication, password resets, users, internships, and applications. [Application routes](routes/applicationRoutes.js) configure Multer's PDF and size checks. |
+| [models/](models/) | Define the user, internship, and application schemas. |
+| [middleware/authMiddleware.js](middleware/authMiddleware.js), [utils/](utils/) | Check the JWT in the HttpOnly `accessToken` cookie, enforce role checks on protected routes, issue tokens, and send email. |
+| [public/](public/), [public/js/](public/js/) | Render the student and administrator pages and call the API. |
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Local development notes
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- **Uploads** require a writable `uploads/resumes/` directory. If you clear out the PDFs, keep the directory in place.
+- **Internship Posts** loads DOMPurify from cdnjs. If the form opens but fails to save, check that your browser can load the script in [internships.html](public/internships.html).
+- **Access control** needs review before exposing the server. Some user management routes lack authorization checks, and registration accepts a client-supplied role.
+- **Host configuration** assumes `http://localhost:5000` in [forgot-password.html](public/forgot-password.html), [reset-password.html](public/reset-password.html), and [dashboard.js](public/js/dashboard.js). Changing `FRONTEND_URL` alone leaves those requests pointing at localhost.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Optional ngrok configuration
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+The existing CORS setting in [server.js](server.js) references the domain in this command. Local development works without a tunnel. Only use the command with access to that domain and an instance suitable for public access.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```sh
+ngrok http --url=beamy-werner-trilingually.ngrok-free.dev 5000
+```
