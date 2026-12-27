@@ -4,8 +4,6 @@ InternListPortal is a web app for posting internships and managing applications.
 
 [Express](server.js) serves the HTML, CSS, and JavaScript in [public/](public/) alongside the JSON API. Mongoose stores users, internships, and applications in MongoDB. Résumés stay on disk. The frontend needs no separate build or server.
 
-> **Use sample data for local development.** Express serves `/uploads` publicly, and Git tracks files in `uploads/resumes/`. Anyone with a résumé URL can open it. Deleting an application leaves its PDF on disk.
-
 ## Run locally
 
 ### 1. Install dependencies
