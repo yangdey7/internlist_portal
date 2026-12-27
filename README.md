@@ -33,9 +33,6 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```sh
 npm run dev
 ```
-
-Nodemon restarts the server when files change. Use `npm start` to run without automatic restarts. Wait for **Connected to MongoDB**, then open [http://localhost:5000](http://localhost:5000).
-
 The server starts listening before MongoDB connects. If only the first check passes, check `MONGO_URI` and the MongoDB service. The server writes logs to `logs/combined.log` and `logs/error.log`.
 
 ## Try the application workflow
